@@ -2,9 +2,12 @@ import random
 import pylab
 import matplotlib
 from matplotlib import animation
+import time
 
-global maxAnts
-maxAnts = 200
+global maxAnts, start_ants, start_time
+maxAnts = 2000
+start_ants = 20
+start_time = time.time()
 
 # Define Color Sets
 colors = ["red", "blue", "green", "purple"]
@@ -45,8 +48,8 @@ class World(object):
         # Add a queen to the Nest
         MyNest.add_queen(Queen(MyNest))
 
-        # Fill Nest with 5 Ants
-        for i in range(20):
+        # Fill Nest with 20 Ants
+        for i in range(start_ants):
             MyAnt = Ant(MyNest)
             MyNest.add_ant(MyAnt)
 
@@ -109,7 +112,8 @@ class World(object):
 
 
         self.data = []
-        for i in range(maxAnts): self.data.append(0)
+        for i in range(maxAnts):
+            self.data.append(0)
 
         for index, N in enumerate(self.nests):
 
@@ -118,7 +122,11 @@ class World(object):
             #    self.data[index2]=ax.plot(A.xpast, A.ypast, lw = 0.5)#, color = colors[index])
             for i in range(maxAnts):
                 self.data[i] = ax.plot([0], [0], lw=0.5)
-        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=1000)
+
+        end_time = time.time()
+        print('Duration: {}'.format(end_time - start_time))
+
+        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=140)
 
 
 class Nest(object):
