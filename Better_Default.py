@@ -20,6 +20,8 @@ nests, = ax.plot([], [], marker="o", ls="None", markersize=8, color=colors[0], l
 food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="black", label="Food Source")
 empty_food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
 
+
+
 ax.set_xlim(0, 500)
 ax.set_ylim(0, 500)
 ax.legend()
@@ -60,7 +62,7 @@ class World(object):
         for i in range(100):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
-    def simulate(self):
+    def simulate(self, i):
         """
         Simulates 10000 time steps of the world
         """
@@ -96,12 +98,12 @@ class World(object):
         food.set_data(self.xFood, self.yFood)
         empty_food.set_data(self.xFoodEmpty, self.yFoodEmpty)
 
-    def update(self, i):
-        self.simulate()
         for N in self.nests:
             # Plot Ants
             for index2, A in enumerate(N.ants):
                 self.data[index2][0].set_data(A.xpast, A.ypast)
+
+
 
     def draw(self):
         """
@@ -117,8 +119,7 @@ class World(object):
         for i in range(maxAnts):
             self.data[i] = ax.plot([0], [0], lw=0.5)
 
-        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False,
-                                                       frames=10000000000000000000000)
+        self.anim = matplotlib.animation.FuncAnimation(fig, self.simulate, interval=30, blit=False, frames=10000000000000000000000)
 
 
 class Nest(object):

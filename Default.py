@@ -48,6 +48,7 @@ class World(object):
             # Plot Ants
             for index2,A in enumerate(N.ants):
                 self.data[index2][0].set_data(A.xpast, A.ypast)
+
     def draw(self):
         """
         Draws the location of all nests, food sources and Ants
