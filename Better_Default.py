@@ -33,6 +33,8 @@ class World(object):
         self.xFood, self.yFood = [], []
         self.xFoodEmpty, self.yFoodEmpty = [], []
 
+        self.xNest, self.yNest = [], []
+
     def create(self):
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
@@ -72,6 +74,15 @@ class World(object):
         self.xFoodEmpty.clear()
         self.yFoodEmpty.clear()
 
+        self.xNest.clear()
+        self.yNest.clear()
+
+        for N in self.nests:
+            self.xNest.append(N.x)
+            self.yNest.append(N.y)
+
+        nests.set_data(self.xNest, self.yNest)
+
         for F in self.food:
             if F.amount <= 0:
                 self.xFoodEmpty.append(F.x)
@@ -95,17 +106,12 @@ class World(object):
         after 10000 World steps
         """
 
-        # Create list of all Nest Coordinates
-        nx = []
-        ny = []
+
 
         self.data = []
         for i in range(maxAnts): self.data.append(0)
 
         for index, N in enumerate(self.nests):
-            nests.set_data([N.x], [N.y])
-            nx.append(N.x)
-            ny.append(N.y)
 
             # Plot Ants
             # for index2, A in enumerate(N.ants):
@@ -263,7 +269,7 @@ class Food(object):
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.amount = random.randint(1, 2)
+        self.amount = random.randint(1, 50)
 
 
 class Queen(object):
