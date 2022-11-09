@@ -20,8 +20,6 @@ nests, = ax.plot([], [], marker="o", ls="None", markersize=8, color=colors[0], l
 food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="black", label="Food Source")
 empty_food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
 
-
-
 ax.set_xlim(0, 500)
 ax.set_ylim(0, 500)
 ax.legend()
@@ -119,7 +117,8 @@ class World(object):
         for i in range(maxAnts):
             self.data[i] = ax.plot([0], [0], lw=0.5)
 
-        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=10000000000000000000000)
+        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False,
+                                                       frames=10000000000000000000000)
 
 
 class Nest(object):
