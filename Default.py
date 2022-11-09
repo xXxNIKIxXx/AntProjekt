@@ -3,6 +3,7 @@ import pylab
 import matplotlib
 from matplotlib import animation
 
+
 class World(object):
     def __init__(self):
         self.nests = []
@@ -12,21 +13,21 @@ class World(object):
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
-        #Create Nest
+        # Create Nest
         MyNest = Nest(250, 250)
 
         # Add a queen to the Nest
         MyNest.add_queen(Queen(MyNest))
 
-        #Fill Nest with 5 Ants
+        # Fill Nest with 5 Ants
         for i in range(5):
             MyAnt = Ant(MyNest)
             MyNest.add_ant(MyAnt)
 
-        #Append nest to nest list
+        # Append nest to nest list
         self.nests.append(MyNest)
 
-        #Add 10 food sources at random locations
+        # Add 10 food sources at random locations
         for i in range(100):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
@@ -46,7 +47,7 @@ class World(object):
         self.simulate()
         for index, N in enumerate(self.nests):
             # Plot Ants
-            for index2,A in enumerate(N.ants):
+            for index2, A in enumerate(N.ants):
                 self.data[index2][0].set_data(A.xpast, A.ypast)
 
     def draw(self):
@@ -73,11 +74,11 @@ class World(object):
             ny.append(N.y)
 
             # Plot Ants
-            #for index2, A in enumerate(N.ants):
+            # for index2, A in enumerate(N.ants):
             #    self.data[index2]=ax.plot(A.xpast, A.ypast, lw = 0.5)#, color = colors[index])
             for i in range(20):
-                self.data[i]=ax.plot([0], [0], lw = 0.5)
-        #Create list of all Food Coordinates
+                self.data[i] = ax.plot([0], [0], lw=0.5)
+        # Create list of all Food Coordinates
         fx = []
         fy = []
         fx_empty = []
@@ -91,21 +92,19 @@ class World(object):
                 fy_empty.append(F.y)
 
         # Plot Nests
-        ax.plot(nx, ny, marker = "o", ls = "None", markersize = 8, color  = colors[index], label = "Nest")
+        ax.plot(nx, ny, marker="o", ls="None", markersize=8, color=colors[index], label="Nest")
 
         # Plot Food
-        ax.plot(fx, fy, marker = "v", ls = "None", markersize = 8, color = "black", label = "Food Source")
-        ax.plot(fx_empty, fy_empty, marker = "v", ls = "None", markersize = 8, color = "grey", label = "Empty Food Source")
+        ax.plot(fx, fy, marker="v", ls="None", markersize=8, color="black", label="Food Source")
+        ax.plot(fx_empty, fy_empty, marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
         ax.set_xlim(0, 500)
         ax.set_ylim(0, 500)
         ax.legend()
-        self.anim = matplotlib.animation.FuncAnimation(fig,self.update,interval=30,blit=False, frames=1000)
+        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=1000)
 
-        #f = r"c://Users/chris/Desktop/animation.gif"
-        #writergif = animation.PillowWriter(fps=30)
-        #self.anim.save(f, writer=writergif)
-
-
+        # f = r"c://Users/chris/Desktop/animation.gif"
+        # writergif = animation.PillowWriter(fps=30)
+        # self.anim.save(f, writer=writergif)
 
 
 class Nest(object):
@@ -134,8 +133,8 @@ class Nest(object):
         have found food and are currently in the Nest
         """
         for A in self.ants:
-            #if ant is in nest and carries food
-            if ((A.x, A.y) == (self.x, self.y)) and A.food_store>0:
+            # if ant is in nest and carries food
+            if ((A.x, A.y) == (self.x, self.y)) and A.food_store > 0:
                 if not self.silent: print("FoodLocation is in Nest")
 
                 # Fill Food Store and add Food Source Location
@@ -172,7 +171,7 @@ class Ant(object):
         self.foundFood = False
         self.target_food = False
 
-        #List of all x and y coordinates walked on
+        # List of all x and y coordinates walked on
         self.xpast = []
         self.ypast = []
 
@@ -199,8 +198,8 @@ class Ant(object):
 
     def __walk__random(self):
         """ Ant walks in random direction """
-        self.x += random.randint(-1*self.speed, 1*self.speed)
-        self.y += random.randint(-1*self.speed, 1*self.speed)
+        self.x += random.randint(-1 * self.speed, 1 * self.speed)
+        self.y += random.randint(-1 * self.speed, 1 * self.speed)
 
     def __walk__toTarget(self, target):
         """ Ant walks to given Target """
@@ -245,8 +244,9 @@ class Ant(object):
         self.ypast.append(self.y)
 
         # Crop past coordinates to length of self.nsteps
-        if len(self.xpast)>self.nsteps: self.xpast = self.xpast[1:]
-        if len(self.ypast)>self.nsteps: self.ypast = self.ypast[1:]
+        if len(self.xpast) > self.nsteps: self.xpast = self.xpast[1:]
+        if len(self.ypast) > self.nsteps: self.ypast = self.ypast[1:]
+
 
 class Queen(object):
     def __init__(self, MyNest):
@@ -261,10 +261,11 @@ class Queen(object):
         50 food from Nest food store.
         """
         if self.MyNest.food_store > 1:
-            if len(self.MyNest.ants)<20:
+            if len(self.MyNest.ants) < 20:
                 print(len(self.MyNest.ants))
                 self.MyNest.add_ant(Ant(self.MyNest))
             self.MyNest.food_store -= 1
+
 
 class Food(object):
     def __init__(self, x, y):
