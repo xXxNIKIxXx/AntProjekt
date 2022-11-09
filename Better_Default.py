@@ -20,9 +20,12 @@ nests, = ax.plot([], [], marker="o", ls="None", markersize=8, color=colors[0], l
 food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="black", label="Food Source")
 empty_food, = ax.plot([], [], marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
 
+
+
 ax.set_xlim(0, 500)
 ax.set_ylim(0, 500)
 ax.legend()
+
 
 class World(object):
     def __init__(self):
@@ -34,6 +37,8 @@ class World(object):
         self.xFoodEmpty, self.yFoodEmpty = [], []
 
         self.xNest, self.yNest = [], []
+
+        self.xAnt, self.yAnt = [], []
 
     def create(self):
         """
@@ -64,7 +69,7 @@ class World(object):
 
         for N in self.nests:
             N.check_foundFood()
-            #N.queen.check_food()
+            # N.queen.check_food()
             for a in N.ants:
                 a.walk()
                 a.check_food(self.food)
@@ -95,7 +100,7 @@ class World(object):
 
     def update(self, i):
         self.simulate()
-        for index, N in enumerate(self.nests):
+        for N in self.nests:
             # Plot Ants
             for index2, A in enumerate(N.ants):
                 self.data[index2][0].set_data(A.xpast, A.ypast)
@@ -106,19 +111,15 @@ class World(object):
         after 10000 World steps
         """
 
-
-
         self.data = []
-        for i in range(maxAnts): self.data.append(0)
 
-        for index, N in enumerate(self.nests):
+        for i in range(maxAnts):
+            self.data.append(0)
 
-            # Plot Ants
-            # for index2, A in enumerate(N.ants):
-            #    self.data[index2]=ax.plot(A.xpast, A.ypast, lw = 0.5)#, color = colors[index])
-            for i in range(maxAnts):
-                self.data[i] = ax.plot([0], [0], lw=0.5)
-        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=1000)
+        for i in range(maxAnts):
+            self.data[i] = ax.plot([0], [0], lw=0.5)
+
+        self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=10000000000000000000000)
 
 
 class Nest(object):
