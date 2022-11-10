@@ -96,6 +96,9 @@ class World(object):
             for a in MyNest.ants:
                 ant = pygame.Rect(a.x, a.y, 10, 10)
                 pygame.draw.rect(screen, (31, 17, 4), ant)
+            for ag in MyNest.antGuards:
+                antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
+                pygame.draw.rect(screen, (0, 255, 0), antGuard)
 
             MyNest.MyQueen.check_populate()
 
