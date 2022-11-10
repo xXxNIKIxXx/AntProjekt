@@ -76,6 +76,7 @@ class World(object):
             for a in MyNest.ants:
                 ant = pygame.Rect(a.x, a.y, 10, 10)
                 pygame.draw.rect(screen, (0, 0, 255), ant)
+
             pygame.display.flip()
             #time.sleep(1)
 
