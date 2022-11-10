@@ -54,7 +54,6 @@ class World(object):
         """
         for i in range(simulate_distance):
             screen.fill((255, 255, 255))
-            pygame.display.flip()
             for N in self.nests:
                 N.check_foundFood()
                 for a in N.ants:
