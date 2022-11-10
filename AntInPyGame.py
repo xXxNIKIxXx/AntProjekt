@@ -92,15 +92,17 @@ class World(object):
                 nest = pygame.Rect(n.x, n.y, 10, 10)
                 pygame.draw.rect(screen, (219, 111, 33), nest)
 
-            for pa in MyNest.ants:
-                for p in range(len(pa.xpast)):
-                    p_ant = pygame.Rect(pa.xpast[p], pa.ypast[p], 10, 10)
-                    pygame.draw.rect(screen, (106, 57, 9), p_ant)
-
             for a in MyNest.ants:
+                for ap in range(len(a.xpast)):
+                    p_ant = pygame.Rect(a.xpast[ap], a.ypast[ap], 10, 10)
+                    pygame.draw.rect(screen, (106, 57, 9), p_ant)
                 ant = pygame.Rect(a.x, a.y, 10, 10)
                 pygame.draw.rect(screen, (31, 17, 4), ant)
+
             for ag in MyNest.antGuards:
+                for agp in range(len(ag.xpast)):
+                    p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
+                    pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
                 antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
                 pygame.draw.rect(screen, (0, 255, 0), antGuard)
 
@@ -290,8 +292,7 @@ class AntGuard(Ant):
         self.nextTargetPosInList = self.currentTargetPosInList + 1
 
     def walk_circle_around_nest(self):
-        super().walk_toTarget(
-            [pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
+        super().walk_toTarget([pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
         if self.x == pointsForCircle[self.currentTargetPosInList][0] and self.y == \
                 pointsForCircle[self.currentTargetPosInList][1]:
             self.nextTargetPosInList += 1
@@ -300,6 +301,14 @@ class AntGuard(Ant):
                 self.nextTargetPosInList = 0
             if self.currentTargetPosInList >= len(pointsForCircle):
                 self.currentTargetPosInList = 0
+
+        self.xpast.append(self.x)
+        self.ypast.append(self.y)
+
+        # Crop past coordinates to length of self.nsteps
+        if len(self.xpast) > self.nsteps: self.xpast = self.xpast[1:]
+        if len(self.ypast) > self.nsteps: self.ypast = self.ypast[1:]
+
 
 
 class Food(object):
