@@ -48,12 +48,12 @@ class World(object):
         return MyNest
 
     def simulate(self, MyNest):
-        """
-        Simulates 10000 time steps of the world
-        """
         MyNest.add_queen(Queen(MyNest))
         for i in range(simulate_distance):
+
             clock.tick(60)
+            pygame.display.set_caption("Ant in Python")
+
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
