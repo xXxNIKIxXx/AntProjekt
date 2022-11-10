@@ -14,7 +14,7 @@ screen = pygame.display.set_mode([510, 510])
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
-sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png")]
+sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png")]
 
 
 global food_amount, simulate_distance, num_ants, food_value, nsteps
@@ -96,11 +96,12 @@ class World(object):
                 screen.blit(sprites[0], (a.x, a.y))
 
             for ag in MyNest.antGuards:
-                for agp in range(len(ag.xpast)):
-                    p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
-                    pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
-                antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
-                pygame.draw.rect(screen, (0, 255, 0), antGuard)
+                #for agp in range(len(ag.xpast)):
+                    #p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
+                    #pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
+                #antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
+                #pygame.draw.rect(screen, (0, 255, 0), antGuard)
+                screen.blit(sprites[2], (ag.x, ag.y))
 
             MyNest.MyQueen.check_populate()
 
