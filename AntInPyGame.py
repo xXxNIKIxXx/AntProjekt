@@ -17,12 +17,13 @@ font = pygame.font.SysFont('Arial', 20)
 sprites = [pygame.image.load("designs/ant_PNG19338.png")]
 
 
-global food_amount, simulate_distance, num_ants, food_value
+global food_amount, simulate_distance, num_ants, food_value, nsteps
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
-food_value = 10
+food_value = 50
 num_antGuards = 5
+nsteps = 0
 
 
 class World(object):
@@ -94,11 +95,10 @@ class World(object):
                 pygame.draw.rect(screen, (219, 111, 33), nest)
 
             for a in MyNest.ants:
-                #for ap in range(len(a.xpast)):
-                    #p_ant = pygame.Rect(a.xpast[ap], a.ypast[ap], 2, 2)
-                    #pygame.draw.rect(screen, (106, 57, 9), p_ant)
-                #ant = pygame.Rect(a.x, a.y, 10, 10)
-                #pygame.draw.rect(screen, (31, 17, 4), ant)
+                for ap in range(len(a.xpast)):
+                    pygame.draw.line(screen, (106, 57, 9), (a.xpast[ap], a.ypast[ap]), (a.x, a.y))
+                ant = pygame.Rect(a.x, a.y, 10, 10)
+                pygame.draw.rect(screen, (31, 17, 4), ant)
                 screen.blit(sprites[0], (a.x, a.y))
 
             for ag in MyNest.antGuards:
@@ -201,7 +201,7 @@ class Ant(object):
         self.ypast = []
 
         # Maximum number of past steps that are drawn for the ant
-        self.nsteps = 10
+        self.nsteps = nsteps
         self.silent = True
 
     def check_food(self, food):
