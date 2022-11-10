@@ -1,6 +1,24 @@
 import random
 #import pylab
+
 import pygame
+from pygame.locals import *
+import random
+
+pygame.init()
+
+clock = pygame.time.Clock()
+
+# Set up the drawing window
+screen = pygame.display.set_mode([500, 500])
+
+# Initialize Text
+pygame.font.init()
+font = pygame.font.SysFont('Arial', 20)
+
+# Some Variables for setup
+colorRed = (255, 0, 0)
+colorBlue = (0, 0, 255)
 
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
