@@ -80,7 +80,6 @@ class World(object):
                 for n in N.antGuards:
                     n.walk_circle_around_nest()
 
-            # print(len(MyNest.ants))
 
             for f in self.food:
                 if f.amount > 0:
@@ -91,15 +90,9 @@ class World(object):
                     pygame.draw.rect(screen, (146, 203, 111), food)
 
             for n in self.nests:
-                #nest = pygame.Rect(n.x, n.y, 10, 10)
-                #pygame.draw.rect(screen, (219, 111, 33), nest)
                 screen.blit(sprites[1], (n.x, n.y))
 
             for a in MyNest.ants:
-                #for ap in range(len(a.xpast)):
-                    #pygame.draw.line(screen, (106, 57, 9), (a.xpast[ap], a.ypast[ap]), (a.xpast[ap], a.ypast[ap]))
-                #ant = pygame.Rect(a.x, a.y, 10, 10)
-                #pygame.draw.rect(screen, (31, 17, 4), ant)
                 screen.blit(sprites[0], (a.x, a.y))
 
             for ag in MyNest.antGuards:
