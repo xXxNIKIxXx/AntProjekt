@@ -1,5 +1,4 @@
 import random
-#import pylab
 import time
 import pygame
 from pygame.locals import *
@@ -10,7 +9,7 @@ pygame.init()
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([500, 500])
+screen = pygame.display.set_mode([510, 510])
 
 # Initialize Text
 pygame.font.init()
@@ -19,9 +18,9 @@ font = pygame.font.SysFont('Arial', 20)
 
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
-simulate_distance = 10000
+simulate_distance = 100000
 num_ants = 5
-food_value = 50
+food_value = 10
 
 class World(object):
     def __init__(self):
@@ -34,8 +33,6 @@ class World(object):
         """
         #Create Nest
         MyNest = Nest(250, 250)
-
-        MyNest.add_queen(Queen(MyNest))
 
         #Fill Nest with 5 Ants
         for i in range(num_ants):
@@ -54,6 +51,7 @@ class World(object):
         """
         Simulates 10000 time steps of the world
         """
+        MyNest.add_queen(Queen(MyNest))
         for i in range(simulate_distance):
             clock.tick(60)
             for event in pygame.event.get():
@@ -67,15 +65,29 @@ class World(object):
                     n.walk()
                     n.check_food(self.food)
 
+            #print(len(MyNest.ants))
+
             for f in self.food:
-                food = pygame.Rect(f.x, f.y, 10, 10)
-                pygame.draw.rect(screen, (255, 0, 0), food)
+                if f.amount >0:
+                    food = pygame.Rect(f.x, f.y, 10, 10)
+                    pygame.draw.rect(screen, (46, 107, 9), food)
+                else:
+                    food = pygame.Rect(f.x, f.y, 10, 10)
+                    pygame.draw.rect(screen, (146, 203, 111), food)
             for n in self.nests:
                 nest = pygame.Rect(n.x, n.y, 10, 10)
-                pygame.draw.rect(screen, (0, 255, 0), nest)
+                pygame.draw.rect(screen, (219, 111, 33), nest)
+            for pa in MyNest.ants:
+                for p in range(len(pa.xpast)):
+                    p_ant = pygame.Rect(pa.xpast[p], pa.ypast[p], 10, 10)
+                    pygame.draw.rect(screen, (106, 57, 9), p_ant)
             for a in MyNest.ants:
                 ant = pygame.Rect(a.x, a.y, 10, 10)
-                pygame.draw.rect(screen, (0, 0, 255), ant)
+                pygame.draw.rect(screen, (31, 17, 4), ant)
+
+            MyNest.MyQueen.check_populate()
+
+
 
             pygame.display.flip()
             #time.sleep(1)
@@ -94,14 +106,14 @@ class Nest(object):
         self.food_store = 0
         self.known_foods = []
         self.silent = True
-        self.queen = None
+        self.MyQueen = None
 
     def add_ant(self, ant):
         """ Adds an ant to the nest"""
         self.ants.append(ant)
 
     def add_queen(self, queen):
-        self.queen = queen
+        self.MyQueen = queen
 
     def check_foundFood(self):
         """
@@ -167,7 +179,7 @@ class Ant(object):
         self.ypast = []
 
         # Maximum number of past steps that are drawn for the ant
-        self.nsteps = 10000
+        self.nsteps = 10
         self.silent = True
 
     def check_food(self, food):
@@ -190,8 +202,15 @@ class Ant(object):
 
     def walk_random(self):
         """ Ant walks in random direction """
-        self.x += random.randint(-1*self.speed, 1*self.speed)
-        self.y += random.randint(-1*self.speed, 1*self.speed)
+        dir_x = random.randint(-1*self.speed, 1*self.speed)
+        while not self.x + dir_x > 0 or not self.x + dir_x < 500:
+            dir_x = random.randint(-1 * self.speed, 1 * self.speed)
+        self.x += dir_x
+
+        dir_y = random.randint(-1 * self.speed, 1 * self.speed)
+        while not self.y + dir_y > 0 or not self.y + dir_y < 500:
+            dir_y = random.randint(-1 * self.speed, 1 * self.speed)
+        self.y += dir_y
 
     def walk_toTarget(self, target):
         """ Ant walks to given Target """
