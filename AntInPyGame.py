@@ -14,7 +14,7 @@ screen = pygame.display.set_mode([510, 510])
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
-sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png")]
+sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png")]
 
 
 global food_amount, simulate_distance, num_ants, food_value, nsteps
@@ -83,8 +83,9 @@ class World(object):
 
             for f in self.food:
                 if f.amount > 0:
-                    food = pygame.Rect(f.x, f.y, 10, 10)
-                    pygame.draw.rect(screen, (46, 107, 9), food)
+                    #food = pygame.Rect(f.x, f.y, 10, 10)
+                    #pygame.draw.rect(screen, (46, 107, 9), food)
+                    screen.blit(sprites[3], (f.x, f.y))
                 else:
                     food = pygame.Rect(f.x, f.y, 10, 10)
                     pygame.draw.rect(screen, (146, 203, 111), food)
