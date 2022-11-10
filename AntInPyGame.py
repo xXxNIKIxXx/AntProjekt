@@ -1,5 +1,5 @@
 import random
-import pylab
+#import pylab
 import pygame
 
 global food_amount, simulate_distance, num_ants, food_value
