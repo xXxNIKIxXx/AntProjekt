@@ -3,19 +3,21 @@ import math
 import pygame
 from pygame.locals import *
 import random
+import sys
 
 pygame.init()
 
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([530, 530])
+screen = pygame.display.set_mode([500, 500])
 
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
 
-sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png")]
+sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
+
 
 
 global food_amount, simulate_distance, num_ants, food_value, nsteps
@@ -72,6 +74,7 @@ class World(object):
                     pygame.quit()
                     exit(-1)
             screen.fill((255, 255, 255))
+            screen.blit(sprites[5], (0, 0))
 
             for N in self.nests:
                 N.check_foundFood()
@@ -321,7 +324,7 @@ def generatePointsForCircle(radius, x, y):
             (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
         currentPosition += stepSize
 
-
+#get_var()
 MyWorld = World()
 MyNest = MyWorld.create()
 MyWorld.simulate(MyNest)
