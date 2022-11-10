@@ -10,7 +10,7 @@ pygame.init()
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([500, 500])
+screen = pygame.display.set_mode([530, 530])
 
 # Initialize Text
 pygame.font.init()
@@ -20,13 +20,14 @@ sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_
 
 
 
-global food_amount, simulate_distance, num_ants, food_value, nsteps
+global food_amount, num_ants, food_value, nsteps, lifetime
 food_amount = 100
-simulate_distance = 100000
+#simulate_distance = 100000
 num_ants = 5
 food_value = 20
 num_antGuards = 5
 nsteps = 0
+lifetime = 1000
 
 
 class World(object):
@@ -64,7 +65,7 @@ class World(object):
         return MyNest
 
     def simulate(self, MyNest):
-        for i in range(simulate_distance):
+        while True:
 
             clock.tick(60)
             pygame.display.set_caption("Ant in Python")
@@ -168,7 +169,7 @@ class Ant(object):
         self.y = MyNest.y
 
         # Lifetime of Ant
-        self.lifetime = simulate_distance
+        self.lifetime = lifetime
 
         # Maximum speed of ant
         self.speed = 5
@@ -228,6 +229,20 @@ class Ant(object):
         xdistance = target[0] - self.x
         ydistance = target[1] - self.y
 
+        """
+        print(target)
+
+        if target[0] > self.x:
+            self.x += (1*self.speed)
+        elif target[0] < self.x:
+            self.x -= (1*self.speed)
+
+        if target[1] > self.y:
+            self.y += (1*self.speed)
+        elif target[1] < self.y:
+            self.y -= (1*self.speed)
+
+    """
         if xdistance > 0:
             self.x += random.randint(0, 1 * self.speed)
         else:
