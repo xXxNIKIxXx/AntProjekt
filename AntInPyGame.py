@@ -14,6 +14,7 @@ screen = pygame.display.set_mode([530, 530])
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
+
 sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png")]
 
 
@@ -21,7 +22,7 @@ global food_amount, simulate_distance, num_ants, food_value, nsteps
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
-food_value = 50
+food_value = 20
 num_antGuards = 5
 nsteps = 0
 
@@ -79,35 +80,24 @@ class World(object):
                     n.check_food(self.food)
                 for n in N.antGuards:
                     n.walk_circle_around_nest()
-
-
             for f in self.food:
                 if f.amount > 0:
-                    #food = pygame.Rect(f.x, f.y, 10, 10)
-                    #pygame.draw.rect(screen, (46, 107, 9), food)
                     screen.blit(sprites[3], (f.x, f.y))
                 else:
-                    #food = pygame.Rect(f.x, f.y, 10, 10)
-                    #pygame.draw.rect(screen, (146, 203, 111), food)
                     screen.blit(sprites[4], (f.x, f.y))
-
             for n in self.nests:
                 screen.blit(sprites[1], (n.x, n.y))
-
             for a in MyNest.ants:
                 screen.blit(sprites[0], (a.x, a.y))
-
             for ag in MyNest.antGuards:
                 #for agp in range(len(ag.xpast)):
                     #p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
                     #pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
-                #antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
-                #pygame.draw.rect(screen, (0, 255, 0), antGuard)
                 screen.blit(sprites[2], (ag.x, ag.y))
 
             MyNest.MyQueen.check_populate()
 
-            pygame.display.flip()
+            pygame.display.update()
             # time.sleep(1)
 
         print("######################################")
