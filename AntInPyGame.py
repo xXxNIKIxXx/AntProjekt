@@ -1,6 +1,5 @@
-import math
 import random
-import time
+import math
 import pygame
 from pygame.locals import *
 import random
@@ -15,6 +14,8 @@ screen = pygame.display.set_mode([510, 510])
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
+sprites = [pygame.image.load("designs/ant_PNG19338.png")]
+
 
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
@@ -86,13 +87,16 @@ class World(object):
                 else:
                     food = pygame.Rect(f.x, f.y, 10, 10)
                     pygame.draw.rect(screen, (146, 203, 111), food)
+
             for n in self.nests:
                 nest = pygame.Rect(n.x, n.y, 10, 10)
                 pygame.draw.rect(screen, (219, 111, 33), nest)
+
             for pa in MyNest.ants:
                 for p in range(len(pa.xpast)):
                     p_ant = pygame.Rect(pa.xpast[p], pa.ypast[p], 10, 10)
                     pygame.draw.rect(screen, (106, 57, 9), p_ant)
+
             for a in MyNest.ants:
                 ant = pygame.Rect(a.x, a.y, 10, 10)
                 pygame.draw.rect(screen, (31, 17, 4), ant)
