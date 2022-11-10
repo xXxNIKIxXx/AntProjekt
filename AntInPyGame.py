@@ -1,6 +1,6 @@
 import random
 #import pylab
-
+import time
 import pygame
 from pygame.locals import *
 import random
@@ -16,13 +16,10 @@ screen = pygame.display.set_mode([500, 500])
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
 
-# Some Variables for setup
-colorRed = (255, 0, 0)
-colorBlue = (0, 0, 255)
 
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
-simulate_distance = 20000
+simulate_distance = 200
 num_ants = 5
 food_value = 50
 
@@ -56,64 +53,24 @@ class World(object):
         Simulates 10000 time steps of the world
         """
         for i in range(simulate_distance):
+            screen.fill((255, 255, 255))
+            pygame.display.flip()
             for N in self.nests:
                 N.check_foundFood()
                 for a in N.ants:
                     a.walk()
                     a.check_food(self.food)
 
+            for f in self.food:
+                food = pygame.Rect(f.x, f.y, 10, 10)
+                pygame.draw.rect(screen, (255, 0, 0), food)
+            pygame.display.flip()
+            time.sleep(1)
+
         print("######################################")
         print("Total food store of Nest: ",N.food_store)
         print("Total number of Ants in Nest: ",len(N.ants))
         print("Known food locactions of Nest: ", N.known_foods)
-
-    def draw(self):
-        """
-        Draws the location of all nests, food sources and Ants
-        after 10000 World steps
-        """
-        # Define Color Sets
-        colors = ["red", "blue", "green", "purple"]
-
-        # Create Figure and Axis Object
-        fig = pylab.figure()
-        ax = fig.gca()
-
-
-        # Create list of all Nest Coordinates
-        nx = []
-        ny = []
-        for index, N in enumerate(self.nests):
-            nx.append(N.x)
-            ny.append(N.y)
-
-            # Plot Ants
-            for A in N.ants:
-                ax.plot(A.xpast, A.ypast, lw = 0.2)#, color = colors[index])
-
-        #Create list of all Food Coordinates
-        fx = []
-        fy = []
-        fx_empty = []
-        fy_empty = []
-        for F in self.food:
-            if F.amount > 0:
-                fx.append(F.x)
-                fy.append(F.y)
-            else:
-                fx_empty.append(F.x)
-                fy_empty.append(F.y)
-
-        # Plot Nests
-        ax.plot(nx, ny, marker = "o", ls = "None", markersize = 8, color  = colors[index], label = "Nest")
-
-        # Plot Food
-        ax.plot(fx, fy, marker = "v", ls = "None", markersize = 8, color = "black", label = "Food Source")
-        ax.plot(fx_empty, fy_empty, marker = "v", ls = "None", markersize = 8, color = "grey", label = "Empty Food Source")
-        ax.set_xlim(0, 500)
-        ax.set_ylim(0, 500)
-        ax.legend()
-        pylab.show()
 
 class Nest(object):
     def __init__(self, x, y):
@@ -277,4 +234,4 @@ class Food(object):
 MyWorld = World()
 MyWorld.create()
 MyWorld.simulate()
-MyWorld.draw()
+pygame.quit()
