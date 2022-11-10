@@ -35,11 +35,11 @@ class World(object):
         #Create Nest
         MyNest = Nest(250, 250)
 
-        MyQueen = Queen(MyNest)
+        MyNest.add_queen(Queen(MyNest))
 
         #Fill Nest with 5 Ants
         for i in range(num_ants):
-            MyAnt = Ant(MyNest, MyQueen)
+            MyAnt = Ant(MyNest)
             MyNest.add_ant(MyAnt)
         #Append nest to nest list
         self.nests.append(MyNest)
@@ -94,10 +94,14 @@ class Nest(object):
         self.food_store = 0
         self.known_foods = []
         self.silent = True
+        self.queen = None
 
     def add_ant(self, ant):
         """ Adds an ant to the nest"""
         self.ants.append(ant)
+
+    def add_queen(self, queen):
+        self.queen = queen
 
     def check_foundFood(self):
         """
@@ -134,7 +138,7 @@ class Queen(object):
 
 
 class Ant(object):
-    def __init__(self, MyNest, MyQueen):
+    def __init__(self, MyNest):
         # Current position of Ant
         self.x = MyNest.x
         self.y = MyNest.y
@@ -151,7 +155,6 @@ class Ant(object):
 
         # nest of the ant
         self.MyNest = MyNest
-        self.MyQueen = MyQueen
 
         # State of Ants
         self.foundFood = False
@@ -237,6 +240,15 @@ class Ant(object):
         # Crop past coordinates to length of self.nsteps
         if len(self.xpast)>self.nsteps: self.xpast = self.xpast[1:]
         if len(self.ypast)>self.nsteps: self.ypast = self.ypast[1:]
+
+class Queen(object):
+    def __init__(self, MyNest):
+        self.MyNest = MyNest
+
+    def check_populate(self):
+        if self.MyNest.food_store >= 5:
+            self.MyNest.add_ant(Ant(self.MyNest))
+            self.MyNest.food_store -= 5
 
 class Food(object):
     def __init__(self, x, y):
