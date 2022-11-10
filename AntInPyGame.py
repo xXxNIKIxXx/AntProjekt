@@ -19,7 +19,7 @@ font = pygame.font.SysFont('Arial', 20)
 
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
-simulate_distance = 200
+simulate_distance = 10000
 num_ants = 5
 food_value = 50
 
@@ -48,23 +48,37 @@ class World(object):
         for i in range(food_amount):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
-    def simulate(self):
+        return MyNest
+
+    def simulate(self, MyNest):
         """
         Simulates 10000 time steps of the world
         """
         for i in range(simulate_distance):
+            clock.tick(60)
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    exit(-1)
             screen.fill((255, 255, 255))
             for N in self.nests:
                 N.check_foundFood()
-                for a in N.ants:
-                    a.walk()
-                    a.check_food(self.food)
+                for n in N.ants:
+                    n.walk()
+                    n.check_food(self.food)
 
             for f in self.food:
                 food = pygame.Rect(f.x, f.y, 10, 10)
                 pygame.draw.rect(screen, (255, 0, 0), food)
+            for n in self.nests:
+                nest = pygame.Rect(n.x, n.y, 10, 10)
+                pygame.draw.rect(screen, (0, 255, 0), nest)
+            for a in MyNest.ants:
+                ant = pygame.Rect(a.x, a.y, 10, 10)
+                pygame.draw.rect(screen, (0, 0, 255), ant)
             pygame.display.flip()
-            time.sleep(1)
+            #time.sleep(1)
+
 
         print("######################################")
         print("Total food store of Nest: ",N.food_store)
@@ -231,6 +245,6 @@ class Food(object):
 
 
 MyWorld = World()
-MyWorld.create()
-MyWorld.simulate()
+MyNest = MyWorld.create()
+MyWorld.simulate(MyNest)
 pygame.quit()
