@@ -287,7 +287,7 @@ class AntGuard(Ant):
         super().__init__(MyNest)
         self.currentPositionInCicle = []
         self.randomStartPos = 0
-        self.randomStartPos = random.randint(0, len(pointsForCircle))
+        self.randomStartPos = random.randint(0, len(pointsForCircle) - 1)
         self.randomStartX = pointsForCircle[self.randomStartPos][0]
         self.randomStartY = pointsForCircle[self.randomStartPos][1]
         self.currentTargetPosInList = self.randomStartPos
