@@ -292,11 +292,11 @@ class AntGuard(Ant):
         self.randomStartY = pointsForCircle[self.randomStartPos][1]
         self.currentTargetPosInList = self.randomStartPos
         self.nextTargetPosInList = self.currentTargetPosInList + 1
+        self.distanceToNextPoint = 0
 
     def walk_circle_around_nest(self):
         super().walk_toTarget([pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
-        if self.x == pointsForCircle[self.currentTargetPosInList][0] and self.y == \
-                pointsForCircle[self.currentTargetPosInList][1]:
+        if round((((pointsForCircle[self.currentTargetPosInList][0] - self.x)**2) + ((pointsForCircle[self.currentTargetPosInList][1] - self.y)**2)) ** (0.5)) <= 4:
             self.nextTargetPosInList += 1
             self.currentTargetPosInList += 1
             if self.nextTargetPosInList >= len(pointsForCircle):
