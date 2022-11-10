@@ -1,3 +1,4 @@
+import math
 import random
 import time
 import pygame
@@ -15,12 +16,13 @@ screen = pygame.display.set_mode([510, 510])
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
 
-
 global food_amount, simulate_distance, num_ants, food_value
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
 food_value = 10
+num_antGuards = 5
+
 
 class World(object):
     def __init__(self):
@@ -31,24 +33,32 @@ class World(object):
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
-        #Create Nest
+        # Create Nest
         MyNest = Nest(250, 250)
 
-        #Fill Nest with 5 Ants
+        generatePointsForCircle(100, MyNest.x, MyNest.y)
+
+        # Fill Nest with 5 Ants
         for i in range(num_ants):
             MyAnt = Ant(MyNest)
             MyNest.add_ant(MyAnt)
-        #Append nest to nest list
+
+        for i in range(num_antGuards):
+            MyAntGuard = AntGuard(MyNest)
+            MyNest.add_antGuard(MyAntGuard)
+
+        MyNest.add_queen(Queen(MyNest))
+
+        # Append nest to nest list
         self.nests.append(MyNest)
 
-        #Add 10 food sources at random locations
+        # Add 10 food sources at random locations
         for i in range(food_amount):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
         return MyNest
 
     def simulate(self, MyNest):
-        MyNest.add_queen(Queen(MyNest))
         for i in range(simulate_distance):
 
             clock.tick(60)
@@ -64,11 +74,13 @@ class World(object):
                 for n in N.ants:
                     n.walk()
                     n.check_food(self.food)
+                for n in N.antGuards:
+                    n.walk_circle_around_nest()
 
-            #print(len(MyNest.ants))
+            # print(len(MyNest.ants))
 
             for f in self.food:
-                if f.amount >0:
+                if f.amount > 0:
                     food = pygame.Rect(f.x, f.y, 10, 10)
                     pygame.draw.rect(screen, (46, 107, 9), food)
                 else:
@@ -87,16 +99,14 @@ class World(object):
 
             MyNest.MyQueen.check_populate()
 
-
-
             pygame.display.flip()
-            #time.sleep(1)
-
+            # time.sleep(1)
 
         print("######################################")
-        print("Total food store of Nest: ",N.food_store)
-        print("Total number of Ants in Nest: ",len(N.ants))
+        print("Total food store of Nest: ", N.food_store)
+        print("Total number of Ants in Nest: ", len(N.ants))
         print("Known food locactions of Nest: ", N.known_foods)
+
 
 class Nest(object):
     def __init__(self, x, y):
@@ -107,6 +117,7 @@ class Nest(object):
         self.known_foods = []
         self.silent = True
         self.MyQueen = None
+        self.antGuards = []
 
     def add_ant(self, ant):
         """ Adds an ant to the nest"""
@@ -115,17 +126,18 @@ class Nest(object):
     def add_queen(self, queen):
         self.MyQueen = queen
 
+    def add_antGuard(self, antGuard):
+        self.antGuards.append(antGuard)
+
     def check_foundFood(self):
         """
         Checks for each ant of the nest, if they
         have found food and are currently in the Nest
         """
         for A in self.ants:
-            #if ant is in nest and carries food
-            if ((A.x, A.y) == (self.x, self.y)) and A.food_store>0:
+            # if ant is in nest and carries food
+            if ((A.x, A.y) == (self.x, self.y)) and A.food_store > 0:
                 if not self.silent: print("FoodLocation is in Nest")
-
-
 
                 # Fill Food Store and add Food Source Location
                 self.food_store += A.food_store
@@ -142,11 +154,10 @@ class Queen(object):
     def __init__(self, MyNest):
         self.MyNest = MyNest
 
-    def breed(self):
+    def check_populate(self):
         if self.MyNest.food_store >= 5:
             self.MyNest.food_store -= 5
             self.MyNest.add_ant(Ant(self.MyNest))
-
 
 
 class Ant(object):
@@ -171,10 +182,10 @@ class Ant(object):
         # State of Ants
         self.foundFood = False
 
-         # If not False, self.target_food is a tuple with the food location (x, y)
+        # If not False, self.target_food is a tuple with the food location (x, y)
         self.target_food = False
 
-        #List of all x and y coordinates walked on
+        # List of all x and y coordinates walked on
         self.xpast = []
         self.ypast = []
 
@@ -199,10 +210,9 @@ class Ant(object):
                 else:
                     self.target_food = False
 
-
     def walk_random(self):
         """ Ant walks in random direction """
-        dir_x = random.randint(-1*self.speed, 1*self.speed)
+        dir_x = random.randint(-1 * self.speed, 1 * self.speed)
         while not self.x + dir_x > 0 or not self.x + dir_x < 500:
             dir_x = random.randint(-1 * self.speed, 1 * self.speed)
         self.x += dir_x
@@ -257,23 +267,54 @@ class Ant(object):
         self.ypast.append(self.y)
 
         # Crop past coordinates to length of self.nsteps
-        if len(self.xpast)>self.nsteps: self.xpast = self.xpast[1:]
-        if len(self.ypast)>self.nsteps: self.ypast = self.ypast[1:]
+        if len(self.xpast) > self.nsteps: self.xpast = self.xpast[1:]
+        if len(self.ypast) > self.nsteps: self.ypast = self.ypast[1:]
 
-class Queen(object):
+
+class AntGuard(Ant):
     def __init__(self, MyNest):
-        self.MyNest = MyNest
+        super().__init__(MyNest)
+        self.currentPositionInCicle = []
+        self.randomStartPos = 0
+        self.randomStartPos = random.randint(0, len(pointsForCircle))
+        self.randomStartX = pointsForCircle[self.randomStartPos][0]
+        self.randomStartY = pointsForCircle[self.randomStartPos][1]
+        self.currentTargetPosInList = self.randomStartPos
+        self.nextTargetPosInList = self.currentTargetPosInList + 1
 
-    def check_populate(self):
-        if self.MyNest.food_store >= 5:
-            self.MyNest.add_ant(Ant(self.MyNest))
-            self.MyNest.food_store -= 5
+    def walk_circle_around_nest(self):
+        super().walk_toTarget(
+            [pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
+        if self.x == pointsForCircle[self.currentTargetPosInList][0] and self.y == \
+                pointsForCircle[self.currentTargetPosInList][1]:
+            self.nextTargetPosInList += 1
+            self.currentTargetPosInList += 1
+            if self.nextTargetPosInList >= len(pointsForCircle):
+                self.nextTargetPosInList = 0
+            if self.currentTargetPosInList >= len(pointsForCircle):
+                self.currentTargetPosInList = 0
+
 
 class Food(object):
     def __init__(self, x, y):
         self.x = x
         self.y = y
         self.amount = random.randint(1, food_value)
+
+
+pointsForCircle = []
+
+
+def generatePointsForCircle(radius, x, y):
+    # The lower this value the higher quality the circle is with more points generated
+    stepSize = 0.5
+
+    currentPosition = 0
+
+    while currentPosition < 2 * math.pi:
+        pointsForCircle.append(
+            (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
+        currentPosition += stepSize
 
 
 MyWorld = World()
