@@ -4,12 +4,23 @@ import pygame
 from pygame.locals import *
 import random
 
+global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y
+food_amount = 100
+simulate_distance = 100000
+num_ants = 5
+food_value = 50
+num_antGuards = 5
+nsteps = 0
+num_nest = 2
+max_x = 515
+max_y = 515
+
 pygame.init()
 
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([530, 530])
+screen = pygame.display.set_mode([max_x, max_y])
 
 # Initialize Text
 pygame.font.init()
@@ -17,13 +28,6 @@ font = pygame.font.SysFont('Arial', 20)
 sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png")]
 
 
-global food_amount, simulate_distance, num_ants, food_value, nsteps
-food_amount = 100
-simulate_distance = 100000
-num_ants = 5
-food_value = 50
-num_antGuards = 5
-nsteps = 0
 
 
 class World(object):
@@ -36,7 +40,10 @@ class World(object):
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
         # Create Nest
-        MyNest = Nest(250, 250)
+        for i in range(num_nest):
+            MyNest = Nest(250, 250)
+            MyNest = Nest(50, 50)
+
 
         generatePointsForCircle(100, MyNest.x, MyNest.y)
 
