@@ -30,7 +30,8 @@ font = pygame.font.SysFont('Arial', 20)
 
 sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"),
            pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"),
-           pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
+           pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png"),
+           pygame.image.load("designs/rival.png")]
 
 
 
@@ -71,8 +72,7 @@ class World(object):
         for i in range(food_amount):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
-        MyPlayer = Player()
-
+        MyPlayer = Player(100, 100)
         return MyNest, MyPlayer
 
     def simulate(self, MyNest, MyPlayer):
@@ -80,7 +80,7 @@ class World(object):
 
             clock.tick(60)
             pygame.display.set_caption("Ant in Python")
-
+            MyPlayer.walk()
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -121,24 +121,22 @@ class World(object):
                     # pygame.draw.rect(screen, (0, 255, 0), antGuard)
                     screen.blit(sprites[2], (ag.x, ag.y))
 
+            player = pygame.Rect(MyPlayer.x, MyPlayer.y, 15, 15)
+            #pygame.draw.rect(screen, (0, 255, 0), player)
+            screen.blit(sprites[6], (MyPlayer.x, MyPlayer.y))
+
             MyNest.MyQueen.check_populate()
 
             pygame.display.update()
-            # time.sleep(1)
 
-        print("######################################")
-        print("Total food store of Nest: ", N.food_store)
-        print("Total number of Ants in Nest: ", len(N.ants))
-        print("Known food locactions of Nest: ", N.known_foods)
-
-
-class Player():
-    def __int__(self):
-        self.x = 0
-        self.y = 0
+class Player:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
         self.speed = speed
 
     def walk(self):
+        #print(self.x, self.y)
         keys = pygame.key.get_pressed()
         if keys[K_LEFT]:
             self.x -= 1 * self.speed
