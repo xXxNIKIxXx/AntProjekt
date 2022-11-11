@@ -16,7 +16,6 @@ max_x = 515
 max_y = 515
 lifetime = 1000
 
-
 pygame.init()
 
 clock = pygame.time.Clock()
@@ -28,8 +27,9 @@ screen = pygame.display.set_mode([max_x, max_y])
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
 
-sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
-
+sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"),
+           pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"),
+           pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
 
 
 class World(object):
@@ -42,9 +42,10 @@ class World(object):
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
         # Create Nest
-        global MyNest
-        for i in range(num_nest):
-            MyNest = Nest(random.randint(0, max_x), random.randint(0, max_y))
+        #for i in range(num_nest):
+        MyNest = Nest(random.randint(100, max_x - 100), random.randint(100, max_y - 100))
+        #MyNest = Nest(0, 0)
+        print(random.randint(100, max_x), random.randint(100, max_y))
 
         generatePointsForCircle(100, MyNest.x, MyNest.y)
 
@@ -89,15 +90,14 @@ class World(object):
                 for n in N.antGuards:
                     n.walk_circle_around_nest()
 
-
             for f in self.food:
                 if f.amount > 0:
-                    #food = pygame.Rect(f.x, f.y, 10, 10)
-                    #pygame.draw.rect(screen, (46, 107, 9), food)
+                    # food = pygame.Rect(f.x, f.y, 10, 10)
+                    # pygame.draw.rect(screen, (46, 107, 9), food)
                     screen.blit(sprites[3], (f.x, f.y))
                 else:
-                    #food = pygame.Rect(f.x, f.y, 10, 10)
-                    #pygame.draw.rect(screen, (146, 203, 111), food)
+                    # food = pygame.Rect(f.x, f.y, 10, 10)
+                    # pygame.draw.rect(screen, (146, 203, 111), food)
                     screen.blit(sprites[4], (f.x, f.y))
 
             for n in self.nests:
@@ -107,11 +107,11 @@ class World(object):
                 screen.blit(sprites[0], (a.x, a.y))
 
             for ag in MyNest.antGuards:
-                #for agp in range(len(ag.xpast)):
-                    #p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
-                    #pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
-                #antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
-                #pygame.draw.rect(screen, (0, 255, 0), antGuard)
+                # for agp in range(len(ag.xpast)):
+                # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
+                # pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
+                # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
+                # pygame.draw.rect(screen, (0, 255, 0), antGuard)
                 screen.blit(sprites[2], (ag.x, ag.y))
 
             MyNest.MyQueen.check_populate()
@@ -315,8 +315,10 @@ class AntGuard(Ant):
         self.distanceToNextPoint = 0
 
     def walk_circle_around_nest(self):
-        super().walk_toTarget([pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
-        if round((((pointsForCircle[self.currentTargetPosInList][0] - self.x)**2) + ((pointsForCircle[self.currentTargetPosInList][1] - self.y)**2)) ** (0.5)) <= 4:
+        super().walk_toTarget(
+            [pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
+        if round((((pointsForCircle[self.currentTargetPosInList][0] - self.x) ** 2) + (
+                (pointsForCircle[self.currentTargetPosInList][1] - self.y) ** 2)) ** (0.5)) <= 4:
             self.nextTargetPosInList += 1
             self.currentTargetPosInList += 1
             if self.nextTargetPosInList >= len(pointsForCircle):
@@ -330,7 +332,6 @@ class AntGuard(Ant):
         # Crop past coordinates to length of self.nsteps
         if len(self.xpast) > self.nsteps: self.xpast = self.xpast[1:]
         if len(self.ypast) > self.nsteps: self.ypast = self.ypast[1:]
-
 
 
 class Food(object):
@@ -354,7 +355,8 @@ def generatePointsForCircle(radius, x, y):
             (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
         currentPosition += stepSize
 
-#get_var()
+
+# get_var()
 MyWorld = World()
 MyNest = MyWorld.create()
 MyWorld.simulate(MyNest)
