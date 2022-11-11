@@ -10,7 +10,7 @@ food_amount = 100
 simulate_distance = 100000
 num_ants = 5
 food_value = 50
-num_antGuards = 5
+num_antGuards = 10
 nsteps = 0
 num_nest = 2
 max_x = 515
@@ -109,21 +109,17 @@ class World(object):
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2, 20, 20)):
                         nest.ants.pop(nest.ants.index(a))
                 for ag in nest.antGuards:
-                    # for agp in range(len(ag.xpast)):
-                    # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
-                    # pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
-                    # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
-                    # pygame.draw.rect(screen, (0, 255, 0), antGuard)
+
                     screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2, 20, 20)):
                         screen.fill((0, 0, 0))
                         text_surface = font.render("U dead!", False, (200, 0, 0))
                         screen.blit(text_surface, ((max_x + 15) /2, ((max_y + 15) /2) - text_surface.get_size()[1]))
                         pygame.display.update()
-                        time.sleep(5)
+                        time.sleep(2)
                         exit()
-            screen.blit(image,
-                        (MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
+
+            screen.blit(image,(MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
 
             MyNest.MyQueen.check_populate()
 
