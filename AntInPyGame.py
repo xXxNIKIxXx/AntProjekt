@@ -69,9 +69,11 @@ class World(object):
         for i in range(food_amount):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
-        return MyNest
+        MyPlayer = Player()
 
-    def simulate(self, MyNest):
+        return MyNest, MyPlayer
+
+    def simulate(self, MyNest, MyPlayer):
         while True:
 
             clock.tick(60)
@@ -380,6 +382,6 @@ def generatePointsForCircle(radius, x, y):
 
 #get_var()
 MyWorld = World()
-MyNest = MyWorld.create()
-MyWorld.simulate(MyNest)
+MyNest, MyPlayer = MyWorld.create()
+MyWorld.simulate(MyNest, MyPlayer)
 pygame.quit()
