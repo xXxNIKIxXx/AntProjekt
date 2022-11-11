@@ -67,7 +67,7 @@ class World(object):
 
         # Add 10 food sources at random locations
         for i in range(food_amount):
-            self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
+            self.food.append(Food(random.randint(15, max_x), random.randint(15, max_y)))
 
         MyPlayer = Player(100, 100)
         return MyNest, MyPlayer
