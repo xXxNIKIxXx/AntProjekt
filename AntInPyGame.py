@@ -4,7 +4,7 @@ import pygame
 from pygame.locals import *
 import random
 
-global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y
+global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
@@ -14,6 +14,8 @@ nsteps = 0
 num_nest = 2
 max_x = 515
 max_y = 515
+lifetime = 1000
+
 
 pygame.init()
 
@@ -28,16 +30,6 @@ font = pygame.font.SysFont('Arial', 20)
 
 sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
 
-
-
-global food_amount, num_ants, food_value, nsteps, lifetime
-food_amount = 100
-#simulate_distance = 100000
-num_ants = 5
-food_value = 20
-num_antGuards = 5
-nsteps = 0
-lifetime = 1000
 
 
 class World(object):
