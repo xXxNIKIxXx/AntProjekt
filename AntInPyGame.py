@@ -45,26 +45,24 @@ class World(object):
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
         # Create Nest
-        #for i in range(num_nest):
-        MyNest = Nest(random.randint(100, max_x - 100), random.randint(100, max_y - 100))
-        #MyNest = Nest(0, 0)
-        print(random.randint(100, max_x), random.randint(100, max_y))
+        for i in range(num_nest):
+            MyNest = Nest(random.randint(100, max_x - 100), random.randint(100, max_y - 100))
+            # Append nest to nest list
+            self.nests.append(MyNest)
+            print(self.nests)
+
 
         generatePointsForCircle(100, MyNest.x, MyNest.y)
 
         # Fill Nest with 5 Ants
-        for i in range(num_ants):
-            MyAnt = Ant(MyNest)
-            MyNest.add_ant(MyAnt)
-
-        for i in range(num_antGuards):
-            MyAntGuard = AntGuard(MyNest)
-            MyNest.add_antGuard(MyAntGuard)
-
-        MyNest.add_queen(Queen(MyNest))
-
-        # Append nest to nest list
-        self.nests.append(MyNest)
+        for nest in self.nests:
+            for i in range(num_ants):
+                MyAnt = Ant(nest)
+                nest.add_ant(MyAnt)
+            for i in range(num_antGuards):
+                MyAntGuard = AntGuard(nest)
+                nest.add_antGuard(MyAntGuard)
+            nest.add_queen(Queen(nest))
 
         # Add 10 food sources at random locations
         for i in range(food_amount):
@@ -109,16 +107,16 @@ class World(object):
             for n in self.nests:
                 screen.blit(sprites[1], (n.x, n.y))
 
-            for a in MyNest.ants:
-                screen.blit(sprites[0], (a.x, a.y))
-
-            for ag in MyNest.antGuards:
-                # for agp in range(len(ag.xpast)):
-                # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
-                # pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
-                # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
-                # pygame.draw.rect(screen, (0, 255, 0), antGuard)
-                screen.blit(sprites[2], (ag.x, ag.y))
+            for nest in self.nests:
+                for a in nest.ants:
+                    screen.blit(sprites[0], (a.x, a.y))
+                for ag in nest.antGuards:
+                    # for agp in range(len(ag.xpast)):
+                    # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
+                    # pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
+                    # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
+                    # pygame.draw.rect(screen, (0, 255, 0), antGuard)
+                    screen.blit(sprites[2], (ag.x, ag.y))
 
             MyNest.MyQueen.check_populate()
 
