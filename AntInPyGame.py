@@ -25,9 +25,19 @@ screen = pygame.display.set_mode([max_x, max_y])
 # Initialize Text
 pygame.font.init()
 font = pygame.font.SysFont('Arial', 20)
-sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png")]
+
+sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
 
 
+
+global food_amount, num_ants, food_value, nsteps, lifetime
+food_amount = 100
+#simulate_distance = 100000
+num_ants = 5
+food_value = 20
+num_antGuards = 5
+nsteps = 0
+lifetime = 1000
 
 
 class World(object):
@@ -36,7 +46,6 @@ class World(object):
         self.food = []
 
     def create(self):
-
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
@@ -68,7 +77,7 @@ class World(object):
         return MyNest
 
     def simulate(self, MyNest):
-        for i in range(simulate_distance):
+        while True:
 
             clock.tick(60)
             pygame.display.set_caption("Ant in Python")
@@ -78,6 +87,7 @@ class World(object):
                     pygame.quit()
                     exit(-1)
             screen.fill((255, 255, 255))
+            screen.blit(sprites[5], (0, 0))
 
             for N in self.nests:
                 N.check_foundFood()
@@ -114,7 +124,7 @@ class World(object):
 
             MyNest.MyQueen.check_populate()
 
-            pygame.display.flip()
+            pygame.display.update()
             # time.sleep(1)
 
         print("######################################")
@@ -182,7 +192,7 @@ class Ant(object):
         self.y = MyNest.y
 
         # Lifetime of Ant
-        self.lifetime = simulate_distance
+        self.lifetime = lifetime
 
         # Maximum speed of ant
         self.speed = 5
@@ -242,6 +252,20 @@ class Ant(object):
         xdistance = target[0] - self.x
         ydistance = target[1] - self.y
 
+        """
+        print(target)
+
+        if target[0] > self.x:
+            self.x += (1*self.speed)
+        elif target[0] < self.x:
+            self.x -= (1*self.speed)
+
+        if target[1] > self.y:
+            self.y += (1*self.speed)
+        elif target[1] < self.y:
+            self.y -= (1*self.speed)
+
+    """
         if xdistance > 0:
             self.x += random.randint(0, 1 * self.speed)
         else:
@@ -338,7 +362,7 @@ def generatePointsForCircle(radius, x, y):
             (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
         currentPosition += stepSize
 
-
+#get_var()
 MyWorld = World()
 MyNest = MyWorld.create()
 MyWorld.simulate(MyNest)
