@@ -35,7 +35,6 @@ sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_
 
 
 
-
 class World(object):
     def __init__(self):
         self.nests = []
@@ -54,9 +53,7 @@ class World(object):
             # Append nest to nest list
             MyNest.generatePointsForCircle(100, MyNest.x, MyNest.y)
             self.nests.append(MyNest)
-            #print(self.nests)
-
-
+            # print(self.nests)
 
         # Fill Nest with 5 Ants
         for nest in self.nests:
@@ -101,33 +98,33 @@ class World(object):
                 if f.amount > 0:
                     # food = pygame.Rect(f.x, f.y, 10, 10)
                     # pygame.draw.rect(screen, (46, 107, 9), food)
-                    screen.blit(sprites[3], (f.x, f.y))
+                    screen.blit(sprites[3], (f.x - sprites[3].get_size()[0] / 2, f.y - sprites[3].get_size()[1] / 2))
                 else:
                     # food = pygame.Rect(f.x, f.y, 10, 10)
                     # pygame.draw.rect(screen, (146, 203, 111), food)
-                    screen.blit(sprites[4], (f.x, f.y))
-
+                    screen.blit(sprites[4], (f.x - sprites[4].get_size()[0] / 2, f.y - sprites[4].get_size()[1] / 2))
             for n in self.nests:
-                screen.blit(sprites[1], (n.x, n.y))
+                screen.blit(sprites[1], (n.x - sprites[1].get_size()[0] / 2, n.y - sprites[1].get_size()[1] / 2))
 
             for nest in self.nests:
                 for a in nest.ants:
-                    screen.blit(sprites[0], (a.x, a.y))
+                    screen.blit(sprites[0], (a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2))
                 for ag in nest.antGuards:
                     # for agp in range(len(ag.xpast)):
                     # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
                     # pygame.draw.rect(screen, (0, 240, 0), p_antGuard)
                     # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
                     # pygame.draw.rect(screen, (0, 255, 0), antGuard)
-                    screen.blit(sprites[2], (ag.x, ag.y))
+                    screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
 
             player = pygame.Rect(MyPlayer.x, MyPlayer.y, 15, 15)
-            #pygame.draw.rect(screen, (0, 255, 0), player)
-            screen.blit(sprites[6], (MyPlayer.x, MyPlayer.y))
+            # pygame.draw.rect(screen, (0, 255, 0), player)
+            screen.blit(sprites[6], (MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2))
 
             MyNest.MyQueen.check_populate()
 
             pygame.display.update()
+
 
 class Player:
     def __init__(self, x, y):
@@ -136,7 +133,7 @@ class Player:
         self.speed = speed
 
     def walk(self):
-        #print(self.x, self.y)
+        # print(self.x, self.y)
         keys = pygame.key.get_pressed()
         if keys[K_LEFT]:
             self.x -= 1 * self.speed
@@ -146,8 +143,6 @@ class Player:
             self.y -= 1 * self.speed
         if keys[K_DOWN]:
             self.y += 1 * self.speed
-
-
 
 
 class Nest(object):
@@ -182,7 +177,6 @@ class Nest(object):
             self.pointsForCircle.append(
                 (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
             currentPosition += stepSize
-
 
     def check_foundFood(self):
         """
@@ -355,7 +349,8 @@ class AntGuard(Ant):
 
     def walk_circle_around_nest(self):
         super().walk_toTarget(
-            [self.pointsForCircle[self.currentTargetPosInList][0], self.pointsForCircle[self.currentTargetPosInList][1]])
+            [self.pointsForCircle[self.currentTargetPosInList][0],
+             self.pointsForCircle[self.currentTargetPosInList][1]])
         if round((((self.pointsForCircle[self.currentTargetPosInList][0] - self.x) ** 2) + (
                 (self.pointsForCircle[self.currentTargetPosInList][1] - self.y) ** 2)) ** (0.5)) <= 4:
             self.nextTargetPosInList += 1
@@ -378,6 +373,7 @@ class Food(object):
         self.x = x
         self.y = y
         self.amount = random.randint(1, food_value)
+
 
 # get_var()
 MyWorld = World()
