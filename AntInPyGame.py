@@ -22,7 +22,7 @@ pygame.init()
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([max_x, max_y])
+screen = pygame.display.set_mode([530, 530])
 
 # Initialize Text
 pygame.font.init()
@@ -30,6 +30,17 @@ font = pygame.font.SysFont('Arial', 20)
 
 sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_nest.png"), pygame.image.load("designs/ant_guard.png"), pygame.image.load("designs/food_full.png"), pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png")]
 
+
+
+global food_amount, num_ants, food_value, nsteps, lifetime, speed
+food_amount = 100
+#simulate_distance = 100000
+num_ants = 5
+food_value = 20
+num_antGuards = 5
+nsteps = 0
+lifetime = 1000
+speed = 5
 
 
 class World(object):
@@ -73,6 +84,7 @@ class World(object):
 
             clock.tick(60)
             pygame.display.set_caption("Ant in Python")
+
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -123,6 +135,25 @@ class World(object):
         print("Total food store of Nest: ", N.food_store)
         print("Total number of Ants in Nest: ", len(N.ants))
         print("Known food locactions of Nest: ", N.known_foods)
+
+
+class Player():
+    def __int__(self):
+        self.x = 0
+        self.y = 0
+
+    def walk(self):
+        keys = pygame.key.get_pressed()
+        if keys[K_LEFT]:
+            self.x -= 1 * self.speed
+        if keys[K_RIGHT]:
+            self.x += 1 * self.speed
+        if keys[K_UP]:
+            self.y -= 1 * self.speed
+        if keys[K_DOWN]:
+            self.y += 1 * self.speed
+
+
 
 
 class Nest(object):
@@ -187,7 +218,7 @@ class Ant(object):
         self.lifetime = lifetime
 
         # Maximum speed of ant
-        self.speed = 5
+        self.speed = speed
 
         # Food store of the ant, e.g. how much food
         # does the ant carry currently
