@@ -4,7 +4,7 @@ import pygame
 from pygame.locals import *
 import random
 
-global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime
+global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime, speed
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
@@ -15,6 +15,7 @@ num_nest = 2
 max_x = 515
 max_y = 515
 lifetime = 1000
+speed = 5
 
 
 pygame.init()
@@ -32,15 +33,6 @@ sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_
 
 
 
-global food_amount, num_ants, food_value, nsteps, lifetime, speed
-food_amount = 100
-#simulate_distance = 100000
-num_ants = 5
-food_value = 20
-num_antGuards = 5
-nsteps = 0
-lifetime = 1000
-speed = 5
 
 
 class World(object):
@@ -141,6 +133,7 @@ class Player():
     def __int__(self):
         self.x = 0
         self.y = 0
+        self.speed = speed
 
     def walk(self):
         keys = pygame.key.get_pressed()
