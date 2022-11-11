@@ -119,7 +119,8 @@ class World(object):
                     screen.blit(sprites[2], (ag.x, ag.y))
 
             player = pygame.Rect(MyPlayer.x, MyPlayer.y, 15, 15)
-            pygame.draw.rect(screen, (0, 255, 0), player)
+            #pygame.draw.rect(screen, (0, 255, 0), player)
+            screen.blit(sprites[6], (MyPlayer.x, MyPlayer.y))
 
             MyNest.MyQueen.check_populate()
 
