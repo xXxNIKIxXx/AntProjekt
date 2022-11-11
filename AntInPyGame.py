@@ -36,10 +36,12 @@ class World(object):
         self.food = []
 
     def create(self):
+
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
         # Create Nest
+        global MyNest
         for i in range(num_nest):
             MyNest = Nest(random.randint(0, max_x), random.randint(0, max_y))
 
