@@ -22,7 +22,7 @@ pygame.init()
 clock = pygame.time.Clock()
 
 # Set up the drawing window
-screen = pygame.display.set_mode([530, 530])
+screen = pygame.display.set_mode([max_x + 15, max_y + 15])
 
 # Initialize Text
 pygame.font.init()
