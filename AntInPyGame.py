@@ -135,16 +135,16 @@ class Player:
         global image
         # print(self.x, self.y)
         keys = pygame.key.get_pressed()
-        if keys[K_LEFT]:
+        if keys[K_LEFT] and self.x - 1*self.speed > 0:
             self.x -= 1 * self.speed
             image = pygame.transform.rotate(sprites[6].copy(), 90)
-        if keys[K_RIGHT]:
+        if keys[K_RIGHT] and self.x + 1*self.speed < max_x + 15:
             self.x += 1 * self.speed
             image = pygame.transform.rotate(sprites[6].copy(), -90)
-        if keys[K_UP]:
+        if keys[K_UP] and self.y - 1*self.speed > 0:
             self.y -= 1 * self.speed
             image = pygame.transform.rotate(sprites[6].copy(), 0)
-        if keys[K_DOWN]:
+        if keys[K_DOWN] and self.y + 1*self.speed < max_y + 15:
             self.y += 1 * self.speed
             image = pygame.transform.rotate(sprites[6].copy(), 180)
 
