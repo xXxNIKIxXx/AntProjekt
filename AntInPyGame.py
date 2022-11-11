@@ -4,7 +4,7 @@ import pygame
 from pygame.locals import *
 import random
 
-global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime, speed
+global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime, speed, image
 food_amount = 100
 simulate_distance = 100000
 num_ants = 5
@@ -33,7 +33,7 @@ sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_
            pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png"),
            pygame.image.load("designs/rival.png")]
 
-
+image = sprites[6].copy()
 
 class World(object):
     def __init__(self):
@@ -119,7 +119,8 @@ class World(object):
 
             player = pygame.Rect(MyPlayer.x, MyPlayer.y, 15, 15)
             # pygame.draw.rect(screen, (0, 255, 0), player)
-            screen.blit(sprites[6], (MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2))
+            screen.blit(image,
+                        (MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
 
             MyNest.MyQueen.check_populate()
 
@@ -133,16 +134,21 @@ class Player:
         self.speed = speed
 
     def walk(self):
+        global image
         # print(self.x, self.y)
         keys = pygame.key.get_pressed()
         if keys[K_LEFT]:
             self.x -= 1 * self.speed
+            image = pygame.transform.rotate(sprites[6].copy(), 90)
         if keys[K_RIGHT]:
             self.x += 1 * self.speed
+            image = pygame.transform.rotate(sprites[6].copy(), -90)
         if keys[K_UP]:
             self.y -= 1 * self.speed
+            image = pygame.transform.rotate(sprites[6].copy(), 0)
         if keys[K_DOWN]:
             self.y += 1 * self.speed
+            image = pygame.transform.rotate(sprites[6].copy(), 180)
 
 
 class Nest(object):
