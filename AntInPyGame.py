@@ -96,12 +96,8 @@ class World(object):
 
             for f in self.food:
                 if f.amount > 0:
-                    # food = pygame.Rect(f.x, f.y, 10, 10)
-                    # pygame.draw.rect(screen, (46, 107, 9), food)
                     screen.blit(sprites[3], (f.x - sprites[3].get_size()[0] / 2, f.y - sprites[3].get_size()[1] / 2))
                 else:
-                    # food = pygame.Rect(f.x, f.y, 10, 10)
-                    # pygame.draw.rect(screen, (146, 203, 111), food)
                     screen.blit(sprites[4], (f.x - sprites[4].get_size()[0] / 2, f.y - sprites[4].get_size()[1] / 2))
             for n in self.nests:
                 screen.blit(sprites[1], (n.x - sprites[1].get_size()[0] / 2, n.y - sprites[1].get_size()[1] / 2))
@@ -109,6 +105,8 @@ class World(object):
             for nest in self.nests:
                 for a in nest.ants:
                     screen.blit(sprites[0], (a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2))
+                    if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2, 20, 20)):
+                        print("HIT")
                 for ag in nest.antGuards:
                     # for agp in range(len(ag.xpast)):
                     # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
