@@ -107,7 +107,7 @@ class World(object):
                 for a in nest.ants:
                     screen.blit(sprites[0], (a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2))
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2, 20, 20)):
-                        print("HIT")
+                        nest.ants.pop(nest.ants.index(a))
                 for ag in nest.antGuards:
                     # for agp in range(len(ag.xpast)):
                     # p_antGuard = pygame.Rect(ag.xpast[agp], ag.ypast[agp], 15, 15)
@@ -117,8 +117,10 @@ class World(object):
                     screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2, 20, 20)):
                         screen.fill((0, 0, 0))
+                        text_surface = font.render("U dead!", False, (200, 0, 0))
+                        screen.blit(text_surface, ((max_x + 15) /2, ((max_y + 15) /2) - text_surface.get_size()[1]))
                         pygame.display.update()
-                        time.sleep(1)
+                        time.sleep(5)
                         exit()
             screen.blit(image,
                         (MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
