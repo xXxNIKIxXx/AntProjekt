@@ -48,11 +48,11 @@ class World(object):
         for i in range(num_nest):
             MyNest = Nest(random.randint(100, max_x - 100), random.randint(100, max_y - 100))
             # Append nest to nest list
+            MyNest.generatePointsForCircle(100, MyNest.x, MyNest.y)
             self.nests.append(MyNest)
-            print(self.nests)
+            #print(self.nests)
 
 
-        generatePointsForCircle(100, MyNest.x, MyNest.y)
 
         # Fill Nest with 5 Ants
         for nest in self.nests:
@@ -60,7 +60,7 @@ class World(object):
                 MyAnt = Ant(nest)
                 nest.add_ant(MyAnt)
             for i in range(num_antGuards):
-                MyAntGuard = AntGuard(nest)
+                MyAntGuard = AntGuard(nest, nest.pointsForCircle)
                 nest.add_antGuard(MyAntGuard)
             nest.add_queen(Queen(nest))
 
@@ -159,6 +159,7 @@ class Nest(object):
         self.silent = True
         self.MyQueen = None
         self.antGuards = []
+        self.pointsForCircle = []
 
     def add_ant(self, ant):
         """ Adds an ant to the nest"""
@@ -169,6 +170,18 @@ class Nest(object):
 
     def add_antGuard(self, antGuard):
         self.antGuards.append(antGuard)
+
+    def generatePointsForCircle(self, radius, x, y):
+        # The lower this value the higher quality the circle is with more points generated
+        stepSize = 0.5
+
+        currentPosition = 0
+
+        while currentPosition < 2 * math.pi:
+            self.pointsForCircle.append(
+                (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
+            currentPosition += stepSize
+
 
     def check_foundFood(self):
         """
@@ -327,7 +340,7 @@ class Ant(object):
 
 
 class AntGuard(Ant):
-    def __init__(self, MyNest):
+    def __init__(self, MyNest, pointsForCircle):
         super().__init__(MyNest)
         self.currentPositionInCicle = []
         self.randomStartPos = 0
@@ -337,17 +350,18 @@ class AntGuard(Ant):
         self.currentTargetPosInList = self.randomStartPos
         self.nextTargetPosInList = self.currentTargetPosInList + 1
         self.distanceToNextPoint = 0
+        self.pointsForCircle = pointsForCircle
 
     def walk_circle_around_nest(self):
         super().walk_toTarget(
-            [pointsForCircle[self.currentTargetPosInList][0], pointsForCircle[self.currentTargetPosInList][1]])
-        if round((((pointsForCircle[self.currentTargetPosInList][0] - self.x) ** 2) + (
-                (pointsForCircle[self.currentTargetPosInList][1] - self.y) ** 2)) ** (0.5)) <= 4:
+            [self.pointsForCircle[self.currentTargetPosInList][0], self.pointsForCircle[self.currentTargetPosInList][1]])
+        if round((((self.pointsForCircle[self.currentTargetPosInList][0] - self.x) ** 2) + (
+                (self.pointsForCircle[self.currentTargetPosInList][1] - self.y) ** 2)) ** (0.5)) <= 4:
             self.nextTargetPosInList += 1
             self.currentTargetPosInList += 1
-            if self.nextTargetPosInList >= len(pointsForCircle):
+            if self.nextTargetPosInList >= len(self.pointsForCircle):
                 self.nextTargetPosInList = 0
-            if self.currentTargetPosInList >= len(pointsForCircle):
+            if self.currentTargetPosInList >= len(self.pointsForCircle):
                 self.currentTargetPosInList = 0
 
         self.xpast.append(self.x)
@@ -363,22 +377,6 @@ class Food(object):
         self.x = x
         self.y = y
         self.amount = random.randint(1, food_value)
-
-
-pointsForCircle = []
-
-
-def generatePointsForCircle(radius, x, y):
-    # The lower this value the higher quality the circle is with more points generated
-    stepSize = 0.5
-
-    currentPosition = 0
-
-    while currentPosition < 2 * math.pi:
-        pointsForCircle.append(
-            (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
-        currentPosition += stepSize
-
 
 # get_var()
 MyWorld = World()
