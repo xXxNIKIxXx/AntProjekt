@@ -3,6 +3,7 @@ import math
 import pygame
 from pygame.locals import *
 import random
+import time
 
 global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime, speed, image
 food_amount = 100
@@ -114,9 +115,11 @@ class World(object):
                     # antGuard = pygame.Rect(ag.x, ag.y, 15, 15)
                     # pygame.draw.rect(screen, (0, 255, 0), antGuard)
                     screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
-
-            player = pygame.Rect(MyPlayer.x, MyPlayer.y, 15, 15)
-            # pygame.draw.rect(screen, (0, 255, 0), player)
+                    if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2, 20, 20)):
+                        screen.fill((0, 0, 0))
+                        pygame.display.update()
+                        time.sleep(1)
+                        exit()
             screen.blit(image,
                         (MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
 
