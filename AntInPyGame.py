@@ -46,7 +46,10 @@ class World(object):
         """
         # Create Nest
         for i in range(num_nest):
-            MyNest = Nest(random.randint(100, max_x - 100), random.randint(100, max_y - 100))
+            random_x = random.randint(100, max_x - 100)
+            random_y = random.randint(100, max_y - 100)
+
+            MyNest = Nest(random_x, random_y)
             # Append nest to nest list
             MyNest.generatePointsForCircle(100, MyNest.x, MyNest.y)
             self.nests.append(MyNest)
