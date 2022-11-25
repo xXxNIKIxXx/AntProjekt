@@ -108,6 +108,7 @@ class World(object):
                     screen.blit(sprites[0], (a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2))
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(a.x - sprites[0].get_size()[0] / 2, a.y - sprites[0].get_size()[1] / 2, 20, 20)):
                         nest.ants.pop(nest.ants.index(a))
+                        MyPlayer.score += 1
                 for ag in nest.antGuards:
 
                     screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
@@ -120,6 +121,8 @@ class World(object):
                         exit()
 
             screen.blit(image,(MyPlayer.x - image.get_size()[0] / 2, MyPlayer.y - image.get_size()[1] / 2))
+            scoreboard = font.render(f"Score: {MyPlayer.score}", False, (0, 0, 0))
+            screen.blit(scoreboard, (10,10))
 
             MyNest.MyQueen.check_populate()
 
@@ -131,6 +134,7 @@ class Player:
         self.x = x
         self.y = y
         self.speed = speed
+        self.score = 0
 
     def walk(self):
         global image
