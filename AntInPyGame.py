@@ -133,7 +133,7 @@ class Player:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.speed = speed
+        self.speed = speed - 2
         self.score = 0
 
     def walk(self):
