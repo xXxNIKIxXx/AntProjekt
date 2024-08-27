@@ -114,7 +114,7 @@ class World(object):
                     screen.blit(sprites[2], (ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2))
                     if pygame.Rect(MyPlayer.x - sprites[6].get_size()[0] / 2, MyPlayer.y - sprites[6].get_size()[1] / 2, 20, 20).colliderect(pygame.Rect(ag.x - sprites[2].get_size()[0] / 2, ag.y - sprites[2].get_size()[1] / 2, 20, 20)):
                         screen.fill((0, 0, 0))
-                        text_surface = font.render("U dead!", False, (200, 0, 0))
+                        text_surface = font.render("U dead! (press r)", False, (200, 0, 0))
                         screen.blit(text_surface, ((max_x + 15) /2, ((max_y + 15) /2) - text_surface.get_size()[1]))
                         pygame.display.update()
                         time.sleep(2)
