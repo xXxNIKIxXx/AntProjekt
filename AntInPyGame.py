@@ -5,6 +5,19 @@ from pygame.locals import *
 import random
 import time
 
+"""
+AntInPyGame.py
+A pygame-based interactive variant of the ant simulation. This
+module runs a real-time simulation using pygame to render sprites,
+handle player input, and animate ants and nest guards.
+
+Key differences from the matplotlib versions:
+- Uses a graphical window and sprite images from the `designs/` folder.
+- Provides a `Player` controlled sprite to interact with ants.
+"""
+
+# Global configuration for the pygame simulation. Tweak these values
+# to adjust number of ants, map size, and other parameters.
 global food_amount, simulate_distance, num_ants, food_value, nsteps, num_nest, max_x, max_y, lifetime, speed, image
 food_amount = 100
 simulate_distance = 100000
@@ -22,7 +35,7 @@ pygame.init()
 
 clock = pygame.time.Clock()
 
-# Set up the drawing window
+# Set up the drawing window sized slightly larger than the logical area
 screen = pygame.display.set_mode([max_x + 15, max_y + 15])
 
 # Initialize Text
@@ -34,6 +47,7 @@ sprites = [pygame.image.load("designs/ant.png"), pygame.image.load("designs/ant_
            pygame.image.load("designs/food_empty.png"), pygame.image.load("designs/background.png"),
            pygame.image.load("designs/rival.png")]
 
+# Default player sprite (rival/player) — copy used to rotate on movement
 image = sprites[6].copy()
 
 class World(object):
@@ -45,18 +59,18 @@ class World(object):
         """
         World is created and filled with Nests and Ants. Each Nest belongs to one Queen
         """
-        # Create Nest
+        # Create nest(s) at random positions, generate points for guard
+        # patrol circles, and keep them in the world's list.
         for i in range(num_nest):
             random_x = random.randint(100, max_x - 100)
             random_y = random.randint(100, max_y - 100)
 
             MyNest = Nest(random_x, random_y)
-            # Append nest to nest list
+            # Pre-compute circular points used by AntGuards
             MyNest.generatePointsForCircle(100, MyNest.x, MyNest.y)
             self.nests.append(MyNest)
-            # print(self.nests)
 
-        # Fill Nest with 5 Ants
+        # Populate each nest with regular ants and guard ants, and add a queen
         for nest in self.nests:
             for i in range(num_ants):
                 MyAnt = Ant(nest)
@@ -66,7 +80,7 @@ class World(object):
                 nest.add_antGuard(MyAntGuard)
             nest.add_queen(Queen(nest))
 
-        # Add 10 food sources at random locations
+        # Add food sources randomly distributed across the map
         for i in range(food_amount):
             self.food.append(Food(random.randint(15, max_x), random.randint(15, max_y)))
 
@@ -87,6 +101,7 @@ class World(object):
             screen.fill((255, 255, 255))
             screen.blit(sprites[5], (0, 0))
 
+            # Update each nest: regular ants and guard ants
             for N in self.nests:
                 N.check_foundFood()
                 for n in N.ants:
@@ -140,6 +155,7 @@ class Player:
         global image
         # print(self.x, self.y)
         keys = pygame.key.get_pressed()
+        # Move and rotate the player sprite based on arrow keys
         if keys[K_LEFT] and self.x - 1*self.speed > 0:
             self.x -= 1 * self.speed
             image = pygame.transform.rotate(sprites[6].copy(), 90)
@@ -182,6 +198,7 @@ class Nest(object):
 
         currentPosition = 0
 
+        # Generate points around a circle used by guard ants to patrol.
         while currentPosition < 2 * math.pi:
             self.pointsForCircle.append(
                 (round(radius * math.cos(currentPosition) + x), round(radius * math.sin(currentPosition) + y)))
@@ -259,7 +276,7 @@ class Ant(object):
             if (self.x, self.y) == (f.x, f.y):
                 if not self.silent: print("YAY!, I found Food", self.x, self.y)
 
-                # If food is not empty, collect food
+                # If food is not empty, collect one unit
                 if f.amount >= 1:
                     self.foundFood = self.x, self.y
                     self.food_store += 1
@@ -271,6 +288,7 @@ class Ant(object):
     def walk_random(self):
         """ Ant walks in random direction """
         dir_x = random.randint(-1 * self.speed, 1 * self.speed)
+        # Ensure the ant remains within a 0..500 bounding box
         while not self.x + dir_x > 0 or not self.x + dir_x < 500:
             dir_x = random.randint(-1 * self.speed, 1 * self.speed)
         self.x += dir_x
@@ -299,6 +317,7 @@ class Ant(object):
             self.y -= (1*self.speed)
 
     """
+        # Move on each axis towards the target by up to `speed` units
         if xdistance > 0:
             self.x += random.randint(0, 1 * self.speed)
         else:

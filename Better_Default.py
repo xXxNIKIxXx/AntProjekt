@@ -3,10 +3,24 @@ import pylab
 import matplotlib
 from matplotlib import animation
 
-# Define Color Sets
+"""
+Better_Default.py
+A simple ant-foraging simulation that renders an animation using
+matplotlib. This module defines a lightweight world model with `Nest`,
+`Ant`, `Queen`, and `Food` objects and animates ant paths as they search
+for and return food to their nest.
+
+Notes:
+- The script can run in interactive backends (showing a window) or in
+    non-interactive backends (e.g. `Agg`) where it will save the
+    resulting animation to `animation.gif`.
+"""
+
+# Define Color Sets used when plotting nests/ants
 colors = ["red", "blue", "green", "purple"]
 
-# Create Figure and Axis Object
+# Create the matplotlib Figure and Axis used by the animation.
+# Using gca() keeps compatibility with older matplotlib versions.
 fig = pylab.figure()
 ax = fig.gca()
 
@@ -34,7 +48,7 @@ class World(object):
         # Append nest to nest list
         self.nests.append(MyNest)
 
-        # Add 10 food sources at random locations
+        # Add multiple food sources at random locations (amount randomized in Food)
         for i in range(100):
             self.food.append(Food(random.randint(0, 500), random.randint(0, 500)))
 
@@ -73,7 +87,9 @@ class World(object):
                 fx_empty.append(F.x)
                 fy_empty.append(F.y)
 
-        # Plot Nests
+        # Plot Nests (single call; color chosen by index of last enumerated nest)
+        # Note: If there are multiple nests this naive coloring approach
+        # may choose the last `index` value from the loop above.
         ax.plot(nx, ny, marker="o", ls="None", markersize=8, color=colors[index], label="Nest")
 
         # Plot Food
@@ -100,18 +116,25 @@ class World(object):
         ax.plot([], [], marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
         ax.legend()
 
+        # Pre-allocate containers for up to 20 ant path lines used
+        # by the animation. Each entry will be replaced with a Line2D
+        # returned by `ax.plot()` below.
         for i in range(20): self.data.append(0)
         for index, N in enumerate(self.nests):
 
             # Plot Ants
             # for index2, A in enumerate(N.ants):
             #    self.data[index2]=ax.plot(A.xpast, A.ypast, lw = 0.5)#, color = colors[index])
+            # Create placeholder Line2D objects that will be updated
+            # each frame with new path data for each ant.
             for i in range(20):
                 self.data[i] = ax.plot([0], [0], lw=0.5)
 
         ax.set_xlim(0, 500)
         ax.set_ylim(0, 500)
 
+        # Create the animation object and store it on the World instance
+        # so external code can access or save it.
         self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=1000)
 
         # f = r"c://Users/chris/Desktop/animation.gif"
@@ -132,6 +155,8 @@ class Nest(object):
 
     def add_ant(self, ant):
         """ Adds an ant to the nest"""
+        # `pass` here is unnecessary but preserved to avoid changing
+        # original control flow; append the ant to the nest list.
         pass
         self.ants.append(ant)
 
@@ -200,6 +225,9 @@ class Ant(object):
                 if not self.silent: print("YAY!, I found Food", self.x, self.y)
 
                 # If food is not empty, collect food
+                # amount >= 0 means at least 0 (empty) — original logic
+                # preserves this behavior; decrementing below allows
+                # sources to be depleted.
                 if f.amount >= 0:
                     self.foundFood = self.x, self.y
                     self.food_store += 1
@@ -289,4 +317,21 @@ class Food(object):
 MyWorld = World()
 MyWorld.create()
 MyWorld.draw()
-pylab.show()
+
+# If matplotlib is using a non-interactive backend (e.g. Agg), saving
+# the animation to a file is preferable to calling `show()` which
+# cannot display with such backends. Otherwise, show interactively.
+backend = matplotlib.get_backend().lower()
+if "agg" in backend:
+    try:
+        if hasattr(MyWorld, 'anim') and MyWorld.anim is not None:
+            fname = "animation.gif"
+            writergif = animation.PillowWriter(fps=30)
+            MyWorld.anim.save(fname, writer=writergif)
+            print(f"Saved animation to {fname}")
+        else:
+            print("No animation object found to save.")
+    except Exception as e:
+        print("Could not save animation:", e)
+else:
+    pylab.show()

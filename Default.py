@@ -1,7 +1,15 @@
 import random
 import pylab
+import os
 import matplotlib
 from matplotlib import animation
+
+"""
+Default.py
+A simpler, self-contained matplotlib animation of the ant world. This
+file demonstrates the same world model as `Better_Default.py` but
+returns the `FuncAnimation` object for callers to save or display.
+"""
 
 
 class World(object):
@@ -91,17 +99,19 @@ class World(object):
                 fx_empty.append(F.x)
                 fy_empty.append(F.y)
 
-        # Plot Nests
+        # Plot Nests (colors chosen from `colors` list)
         ax.plot(nx, ny, marker="o", ls="None", markersize=8, color=colors[index], label="Nest")
 
-        # Plot Food
+        # Plot Food (filled and depleted sources)
         ax.plot(fx, fy, marker="v", ls="None", markersize=8, color="black", label="Food Source")
         ax.plot(fx_empty, fy_empty, marker="v", ls="None", markersize=8, color="grey", label="Empty Food Source")
         ax.set_xlim(0, 500)
         ax.set_ylim(0, 500)
         ax.legend()
+        # Create and return the animation object so the calling code can
+        # either save it (non-interactive backends) or display it.
         self.anim = matplotlib.animation.FuncAnimation(fig, self.update, interval=30, blit=False, frames=1000)
-
+        return self.anim
         # f = r"c://Users/chris/Desktop/animation.gif"
         # writergif = animation.PillowWriter(fps=30)
         # self.anim.save(f, writer=writergif)
@@ -276,5 +286,18 @@ class Food(object):
 
 MyWorld = World()
 MyWorld.create()
-MyWorld.draw()
-pylab.show()
+anim = MyWorld.draw()
+
+# If backend is non-interactive (Agg), save the animation to a file
+backend = matplotlib.get_backend().lower()
+if "agg" in backend:
+    out = os.path.join(os.path.dirname(__file__), "animation.gif")
+    try:
+        writergif = animation.PillowWriter(fps=30)
+        anim.save(out, writer=writergif)
+        print("Saved animation to", out)
+    except Exception as e:
+        print("Could not save animation automatically:", e)
+        print("Switch to an interactive backend (e.g. TkAgg) to display with pylab.show()")
+else:
+    pylab.show()
